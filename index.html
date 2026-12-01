@@ -3,168 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VIVEK KUMAR | AI & Web Developer</title>
+    <title>Vivek Kumar | AI Web Developer & Agentic AI Builder</title>
     <style>
         @import url('https://googleapis.com');
-        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-        body {
-            background-color: #050811;
-            color: #ffffff;
-            font-family: 'Poppins', sans-serif;
-            overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.08), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(188, 19, 254, 0.08), transparent 25%);
-        }
-        .grid-bg {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background-size: 40px 40px;
-            background-image: linear-gradient(to right, rgba(0, 243, 255, 0.04) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(0, 243, 255, 0.04) 1px, transparent 1px);
-            z-index: -1;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        body { background: #060913; color: #f8fafc; line-height: 1.6; }
+        
         nav {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 20px 8%; background: rgba(5, 8, 17, 0.85);
-            backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0, 243, 255, 0.2);
-            position: sticky; top: 0; z-index: 100;
+            position: sticky; top: 0; z-index: 100; background: rgba(6, 9, 19, 0.92);
+            backdrop-filter: blur(12px); border-bottom: 1px solid #1e293b;
+            padding: 15px 6%; display: flex; justify-content: space-between; align-items: center;
         }
-        .logo {
-            font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 800;
-            background: linear-gradient(90deg, #00f3ff, #bc13fe);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            letter-spacing: 2px;
+        .logo { font-size: 1.25rem; font-weight: 800; color: #38bdf8; text-decoration: none; }
+        .logo span { color: #facc15; }
+        .nav-links { display: flex; gap: 22px; }
+        .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.2s; }
+        .nav-links a:hover { color: #38bdf8; }
+
+        .hero {
+            padding: 75px 6% 55px; text-align: center;
+            background: radial-gradient(circle at top, rgba(56, 189, 248, 0.14), transparent 60%);
         }
-        .status-badge {
-            background: rgba(0, 255, 136, 0.12); border: 1px solid #00ff88;
-            color: #00ff88; padding: 6px 14px; border-radius: 20px;
-            font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 8px;
+        .badge {
+            display: inline-block; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e;
+            color: #4ade80; padding: 6px 16px; border-radius: 30px; font-size: 0.82rem; font-weight: 700; margin-bottom: 18px;
         }
-        .dot {
-            width: 8px; height: 8px; background: #00ff88; border-radius: 50%;
-            box-shadow: 0 0 10px #00ff88; animation: blink 1.2s infinite;
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.3rem); font-weight: 800; max-width: 820px; margin: 0 auto 16px; line-height: 1.2; }
+        .hero h1 span { background: linear-gradient(90deg, #38bdf8, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: #94a3b8; max-width: 650px; margin: 0 auto 28px; font-size: 1.02rem; }
+        .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn-main {
+            background: linear-gradient(90deg, #38bdf8, #2563eb); color: #fff; padding: 12px 26px;
+            border-radius: 10px; font-weight: 700; text-decoration: none; border: none; cursor: pointer;
         }
-        @keyframes blink { 50% { opacity: 0.2; } }
-        .hero { text-align: center; padding: 70px 8% 40px; max-width: 900px; margin: auto; }
-        .avatar-ring {
-            width: 110px; height: 110px; margin: 0 auto 20px; border-radius: 50%;
-            padding: 4px; background: linear-gradient(135deg, #00f3ff, #bc13fe);
-            box-shadow: 0 0 30px rgba(0, 243, 255, 0.4);
+        .btn-sec {
+            background: #111827; color: #f8fafc; border: 1px solid #334155; padding: 12px 26px;
+            border-radius: 10px; font-weight: 700; text-decoration: none;
         }
-        .avatar-inner {
-            width: 100%; height: 100%; background: #0a0f1f; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Orbitron', sans-serif; font-size: 2.2rem; font-weight: 800; color: #00f3ff;
-        }
-        .hero h1 { font-family: 'Orbitron', sans-serif; font-size: 2.6rem; margin-bottom: 10px; }
-        .typing-box { font-size: 1.2rem; color: #00f3ff; font-weight: 600; min-height: 30px; margin-bottom: 15px; }
-        .hero p { color: #a0aec0; line-height: 1.6; margin-bottom: 25px; }
-        .cta-group { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
-        .btn-primary {
-            background: linear-gradient(90deg, #00f3ff, #0077ff); color: #050811;
-            padding: 12px 26px; border-radius: 8px; font-weight: 700; text-decoration: none;
-        }
-        .btn-outline {
-            background: transparent; color: #ffffff; padding: 12px 26px;
-            border-radius: 8px; font-weight: 600; border: 1px solid #bc13fe; cursor: pointer;
-        }
-        .section { padding: 40px 8%; max-width: 1100px; margin: auto; }
-        .section-title {
-            font-family: 'Orbitron', sans-serif; font-size: 1.6rem;
-            margin-bottom: 25px; border-left: 4px solid #00f3ff; padding-left: 15px;
-        }
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+
+        section { padding: 55px 6%; max-width: 1150px; margin: auto; }
+        .sec-head { text-align: center; margin-bottom: 36px; }
+        .sec-head h2 { font-size: 2rem; font-weight: 800; }
+        .sec-head p { color: #94a3b8; margin-top: 6px; }
+
+        .skills-wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
         .skill-chip {
-            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(0, 243, 255, 0.2);
-            padding: 15px; border-radius: 10px; text-align: center; font-weight: 600;
+            background: #0f172a; border: 1px solid #1e293b; padding: 10px 18px;
+            border-radius: 10px; font-weight: 700; font-size: 0.9rem; color: #e2e8f0;
         }
-        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-        .project-card {
-            background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+        .skill-chip b { color: #38bdf8; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+        .card {
+            background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 24px;
+            display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s;
         }
-        .tag {
-            font-size: 0.72rem; font-weight: 700; color: #00f3ff;
-            background: rgba(0, 243, 255, 0.12); padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; width: fit-content;
+        .card:hover { border-color: #38bdf8; transform: translateY(-5px); }
+        .tag { background: rgba(56, 189, 248, 0.14); color: #38bdf8; padding: 4px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; width: fit-content; margin-bottom: 12px; }
+        .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .card p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 18px; }
+        .card a { color: #facc15; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+
+        .contact-box {
+            max-width: 650px; margin: auto; background: #0f172a; border: 1px solid #38bdf8;
+            border-radius: 18px; padding: 30px;
         }
-        .project-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
-        .project-card p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 18px; }
-        .live-btn {
-            display: block; text-align: center; background: rgba(0, 243, 255, 0.15);
-            color: #00f3ff; border: 1px solid #00f3ff; padding: 10px; border-radius: 8px;
-            text-decoration: none; font-weight: 600; font-size: 0.9rem;
+        label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+        input, select, textarea {
+            width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px;
+            border: 1px solid #334155; background: #060913; color: #fff; font-size: 0.94rem;
         }
-        footer { text-align: center; padding: 30px; border-top: 1px solid rgba(255, 255, 255, 0.08); color: #64748b; margin-top: 30px; }
+        footer {
+            text-align: center; padding: 30px; border-top: 1px solid #1e293b;
+            color: #94a3b8; font-size: 0.88rem; margin-top: 40px;
+        }
     </style>
 </head>
 <body>
-    <div class="grid-bg"></div>
     <nav>
-        <div class="logo">VIVEK.AI</div>
-        <div class="status-badge"><span class="dot"></span> AVAILABLE FOR WORK</div>
+        <a href="#" class="logo">VIVEK<span>.AI</span></a>
+        <div class="nav-links">
+            <a href="#skills">Skills</a>
+            <a href="#projects">Live Projects</a>
+            <a href="#contact">Hire / Contact</a>
+        </div>
     </nav>
 
-    <section class="hero">
-        <div class="avatar-ring"><div class="avatar-inner">VK</div></div>
-        <h1>VIVEK KUMAR</h1>
-        <div class="typing-box" id="typing"></div>
-        <p>Building high-speed AI-powered web applications, bilingual Voice AI assistants, and autonomous Agentic AI workflows.</p>
-        <div class="cta-group">
-            <a href="#projects" class="btn-primary">🚀 EXPLORE LIVE PROJECTS</a>
-            <button class="btn-outline" onclick="copyProfileLink()">📋 SHARE PROFILE LINK</button>
+    <div class="hero">
+        <div class="badge">● Available for Web & AI Automation Projects</div>
+        <h1>Hi, I'm <span>Vivek Kumar</span> — AI Web & Agentic AI Developer</h1>
+        <p>I build fast, responsive websites, custom business calculators, bilingual EdTech apps, and Python-powered Agentic AI workflows.</p>
+        <div class="btns">
+            <a href="#projects" class="btn-main">🚀 Explore My Live Apps</a>
+            <a href="#contact" class="btn-sec">📩 Send Project Inquiry</a>
+        </div>
+    </div>
+
+    <section id="skills">
+        <div class="sec-head">
+            <h2>Core Tech Stack</h2>
+            <p>Tools & languages I use to turn ideas into live products</p>
+        </div>
+        <div class="skills-wrap">
+            <div class="skill-chip">🐍 <b>Python</b> (Agentic AI & Automation)</div>
+            <div class="skill-chip">🌐 <b>HTML5 & CSS3</b> (Modern Responsive UI)</div>
+            <div class="skill-chip">⚡ <b>JavaScript</b> (Interactive Web Apps)</div>
+            <div class="skill-chip">💻 <b>C++</b> (Logic & Fundamentals)</div>
+            <div class="skill-chip">🤖 <b>Cursor AI & GitHub</b> (Fast Deployment)</div>
         </div>
     </section>
 
-    <section class="section">
-        <h2 class="section-title">CORE TECH STACK</h2>
-        <div class="skills-grid">
-            <div class="skill-chip">⚡ HTML5 & CSS3</div>
-            <div class="skill-chip">🔥 JavaScript (ES6+)</div>
-            <div class="skill-chip">🐍 Python & AI Agents</div>
-            <div class="skill-chip">⚙️ C++ Logic</div>
-            <div class="skill-chip">🤖 Gemini & Speech APIs</div>
-            <div class="skill-chip">🌐 GitHub Deployment</div>
+    <section id="projects">
+        <div class="sec-head">
+            <h2>Featured Live Projects</h2>
+            <p>Click any project below to test it live in your browser</p>
         </div>
-    </section>
-
-    <section class="section" id="projects">
-        <h2 class="section-title">FEATURED LIVE DEPLOYMENTS</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <div><span class="tag">AI & HEALTH</span><h3>Apex Fitness & AI Coach</h3><p>Smart BMI, daily calorie & protein calculator paired with commercial gym plans.</p></div>
-           <a href="/apex-fitness-ai/" target="_blank" class="live-btn">LAUNCH LIVE APP ↗</a>
+        <div class="grid">
+            <div class="card">
+                <div>
+                    <span class="tag">NEW • EDTECH BILINGUAL APP</span>
+                    <h3>🧠 Bilingual AI Study & Exam Coach</h3>
+                    <p>Class 9th & 10th Hindi + English interactive quiz app with live countdown timer and AI weak-subject feedback.</p>
+                </div>
+                <a href="https://github.io" target="_blank">Launch Live App →</a>
             </div>
-            <div class="project-card">
-                <div><span class="tag">VOICE INTELLIGENCE</span><h3>Vivek Smart Voice AI</h3><p>Bilingual Hindi & English voice assistant with live Wikipedia knowledge integration.</p></div>
-           <a href="/vivek-smart-ai/" target="_blank" class="live-btn">LAUNCH LIVE APP ↗</a>
+
+            <div class="card">
+                <div>
+                    <span class="tag">AI SAAS TOOL • PDF EXPORT</span>
+                    <h3>📄 AI Smart Resume & CV Studio</h3>
+                    <p>Real-time resume builder with instant split-screen preview and one-click clean PDF download for job seekers.</p>
+                </div>
+                <a href="#contact">Request Demo Link →</a>
             </div>
-            <div class="project-card">
-                <div><span class="tag">INSTITUTIONAL PORTAL</span><h3>A.S.M Convent School</h3><p>Full-featured digital campus portal with faculty directory, labs, and admissions.</p></div>
-           <a href="/asm-convent-school/" target="_blank" class="live-btn">LAUNCH LIVE APP ↗</a> 
-              </div>
-            <div class="project-card">
-                <div><span class="tag">3D WEB GAMING</span><h3>Highway Pro 3D Simulator</h3><p>High-speed 3D car & bus racing experience with realistic physics and nitro boost.</p></div>
-           <a href="/neon-highway-racing/" target="_blank" class="live-btn">LAUNCH LIVE APP ↗</a>
- </div>
+
+            <div class="card">
+                <div>
+                    <span class="tag">FINTECH • RISK TERMINAL</span>
+                    <h3>📊 XAU/USD Trading Risk & Lot Calculator</h3>
+                    <p>Precision position-sizing and stop-loss calculator designed for disciplined Forex & Gold traders.</p>
+                </div>
+                <a href="#contact">Request Demo Link →</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="tag">PYTHON • AGENTIC AI</span>
+                    <h3>🤖 Private Persistent-Memory AI Agent</h3>
+                    <p>Custom Python CLI agent capable of remembering user tasks, notes, and history across sessions.</p>
+                </div>
+                <a href="#contact">Ask About Python Agent →</a>
+            </div>
+        </div>
+    </section>
+        <section id="contact">
+        <div class="sec-head">
+            <h2>📩 Contact Me / Project Inquiry</h2>
+            <p>Want a website, custom web tool, or AI automation? Send a message below!</p>
+        </div>
+        <div class="contact-box">
+            <form onsubmit="sendInquiry(event)">
+                <label>Your Name (आपका नाम)</label>
+                <input type="text" id="cName" placeholder="Enter your name" required>
+
+                <label>Email or WhatsApp Number</label>
+                <input type="text" id="cContact" placeholder="e.g. name@gmail.com or +91..." required>
+
+                <label>Project Type (आपको क्या बनवाना है?)</label>
+                <select id="cType">
+                    <option value="Business / Institute Website">🌐 Business / Institute Website</option>
+                    <option value="Custom Web Tool / Calculator">⚡ Custom Web Tool / Calculator</option>
+                    <option value="Python / Agentic AI Automation">🤖 Python / Agentic AI Automation</option>
+                    <option value="Internship / Collaboration">🤝 Internship / Collaboration</option>
+                </select>
+
+                <label>Project Details (अपना संदेश लिखें)</label>
+                <textarea id="cMsg" rows="4" placeholder="Tell me about your project idea..." required></textarea>
+
+                <button type="submit" class="btn-main" style="width:100%; font-size:1rem;">🚀 Send Message Instantly</button>
+            </form>
+            <p id="formStatus" style="margin-top:14px; color:#22c55e; font-weight:700; text-align:center;"></p>
         </div>
     </section>
 
-    <footer>© 2026 <strong>VIVEK KUMAR</strong> — AI & Web Developer | Built with Precision</footer>
+    <footer>
+        <p>© 2026 <b>Vivek Kumar</b> — AI Web Developer & Agentic AI Learner</p>
+        <p style="margin-top:4px; font-size:0.82rem;">Built with HTML5, CSS3, JavaScript & Python • Hosted on GitHub Pages</p>
+    </footer>
 
     <script>
-        const roles = ["AI & Web Developer", "Agentic AI Builder (Python)", "Interactive Frontend Creator", "Voice AI & Automation Engineer"];
-        let rIdx = 0, cIdx = 0;
-        const el = document.getElementById("typing");
-        function type() {
-            if (cIdx < roles[rIdx].length) { el.textContent += roles[rIdx].charAt(cIdx++); setTimeout(type, 80); }
-            else { setTimeout(erase, 1500); }
+        function sendInquiry(e) {
+            e.preventDefault();
+            const name = document.getElementById("cName").value.trim();
+            const contact = document.getElementById("cContact").value.trim();
+            const type = document.getElementById("cType").value;
+            const msg = document.getElementById("cMsg").value.trim();
+
+            const subject = encodeURIComponent(`New Project Inquiry from ${name} (${type})`);
+            const body = encodeURIComponent(`Name: ${name}\nContact: ${contact}\nProject Type: ${type}\n\nMessage:\n${msg}`);
+
+            document.getElementById("formStatus").textContent = `✅ Thank you ${name}! Opening your email app to send this inquiry to Vivek...`;
+            window.location.href = `mailto:sdevi223997@://gmail.com{subject}&body=${body}`;
         }
-        function erase() {
-            if (cIdx > 0) { el.textContent = roles[rIdx].substring(0, --cIdx); setTimeout(erase, 45); }
-            else { rIdx = (rIdx + 1) % roles.length; setTimeout(type, 300); }
-        }
-        function copyProfileLink() { navigator.clipboard.writeText(window.location.href); alert("✅ Profile Link Copied!"); }
-        type();
     </script>
 </body>
 </html>
